@@ -1,4 +1,4 @@
-[[https://github.com/walkersw/repository/XXX/master/img/XXXX.jpg|alt=Welcome to the FELICITY wiki!]]
+[[https://github.com/walkersw/felicity-finite-element-toolbox/images/FELICITY_Logo.jpg|alt=Welcome to the FELICITY wiki!]]
 
 FELICITY: Finite ELement Implementation and Computational Interface Tool for You
 
