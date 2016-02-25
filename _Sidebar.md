@@ -1,5 +1,3 @@
-#Installation Instructions
-
-#Basic Tutorials
-
-#FE
+* Home
+* Getting Started
+* Tutorials
