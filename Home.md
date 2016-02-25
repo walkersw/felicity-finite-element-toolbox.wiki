@@ -1,6 +1,4 @@
-Welcome to the FELICITY wiki!
-
-[[https://github.com/walkersw/repository/XXX/master/img/octocat.jpg|alt=logo]]
+[[https://github.com/walkersw/repository/XXX/master/img/XXXX.jpg|alt=Welcome to the FELICITY wiki!]]
 
 FELICITY: Finite ELement Implementation and Computational Interface Tool for You
 
