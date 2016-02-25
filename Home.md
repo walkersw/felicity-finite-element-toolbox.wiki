@@ -1,5 +1,7 @@
 Welcome to the FELICITY wiki!
 
+[[https://github.com/walkersw/repository/XXX/master/img/octocat.jpg|alt=logo]]
+
 FELICITY: Finite ELement Implementation and Computational Interface Tool for You
 
 See the MATLAB central file exchange to download the toolbox (.zip file):
