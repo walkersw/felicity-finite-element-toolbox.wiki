@@ -6,11 +6,6 @@ Introduction
 
 This page gives a brief how-to on using the FELICITY toolbox. See the FELICITY (PDF) Manual in the .zip file, which can be downloaded [here](http://www.mathworks.com/matlabcentral/fileexchange/31141-felicity).
 
-#Getting Started
-
-* [Installation_Instruction_1].
-* [Intro_To_FEM_1].
-
 #Basic Tutorials
 
 * [Tutorial_Meshes_1].
