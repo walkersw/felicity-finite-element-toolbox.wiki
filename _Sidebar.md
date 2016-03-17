@@ -1,4 +1,4 @@
-* [TEST](../blob/master/Home)
+* [Home](../wiki)
 * Installation
 * Getting Started
 * Tutorials
