@@ -17,17 +17,10 @@ http://www.mathworks.com/support/compilers/R2012a/win64.html
 for more info on installing a compatible C++ compiler with MATLAB.
 
 * Configure the C++ compiler with the command:  `mex -setup` at the MATLAB prompt.
-<<<<<<< HEAD
 * Unzip the file `FELICITY.zip` to a directory on your computer.
 * Open MATLAB and change to the directory you created in the previous step.  Execute the m-script `FELICITY_paths` to add FELICITY to your MATLAB path.
 * Execute the script `test_FELICITY` to run a series of unit tests to verify that FELICITY works with your system.
 * Execute the script `FELICITY_user_help` to see a listing of FELICITY classes and m-files that are relevant to the user.
-=======
-* Unzip the file {{{FELICITY.zip}}} to a directory on your computer.
-* Open MATLAB and change to the directory you created in the previous step.  Execute the m-script {{{FELICITY_paths}}} to add FELICITY to your MATLAB path.
-* Execute the script {{{test_FELICITY}}} to run a series of unit tests to verify that FELICITY works with your system.
-* Execute the script {{{FELICITY_user_help}}} to see a listing of FELICITY classes and m-files that are relevant to the user.
->>>>>>> origin/master
 
 #Other Requirements
 
