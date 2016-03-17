@@ -1,4 +1,4 @@
-[[https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/FELICITY_Logo.jpg|alt=Welcome to the FELICITY wiki!]]
+Welcome to the FELICITY wiki!
 
 FELICITY: Finite ELement Implementation and Computational Interface Tool for You
 
@@ -21,12 +21,12 @@ This is a MATLAB/C++ code for solving PDEs that are discretized by a finite elem
 * Automatically generate DoF (Degree-of-Freedom) numbering/allocation for any element implemented in FELICITY.
 * Generic mesh classes that implement some useful mesh routines, such as 1-D and 2-D adaptive mesh refinement.
 * Some mesh generation utilities (see below).
-* MATLAB classes for managing Finite Element (FE) spaces.
+* MATLAB classes for managing FEM spaces.
 * H(div) elements are implemented.
 * Support for finite element interpolation in 1-D, 2-D, and 3-D.
 * Efficient C++ implementations of bitree, quadtree, and octree; useful for nearest neighbor searching.
 * Efficient closest point searching of simplex meshes. This includes finding closest points on surface meshes in 3-D.
 
-Please see the manual (PDF) and in the .zip file for more information.
+Please see the manual (PDF) in the .zip file for more information.
 
 
