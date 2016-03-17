@@ -1,4 +1,4 @@
 * [Home](../wiki)
-* Installation
+* [Installation](../wiki/Installation_Instruction)
 * Getting Started
 * Tutorials
