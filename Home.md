@@ -1,8 +1,6 @@
-<<<<<<< HEAD
 Welcome to the FELICITY wiki!
-=======
+
 [[https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/FELICITY_Logo_Pic.jpg|alt=Welcome to the FELICITY wiki!]]
->>>>>>> origin/master
 
 FELICITY: Finite ELement Implementation and Computational Interface Tool for You
 
