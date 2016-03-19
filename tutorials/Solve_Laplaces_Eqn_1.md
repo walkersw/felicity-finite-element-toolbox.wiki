@@ -3,7 +3,7 @@ Solving Laplace's Equation in 1-D
 
 #Introduction
 
-[[images/FELICITY_Logo_Pic.jpg|width=600|alt=Variational Form of Laplace's Eqn]]
+<img src="https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Laplace_Var_Form.jpg" width="600" align="middle" alt="Variational Form of Laplace's Eqn"/>
 
 To solve this numerically, we need to create the discrete operators (i.e. matrices). The philosophy behind FELICITY is to first define the bilinear forms (variational representation of the differential operators) via a user specified input file. Then FELICITY *automatically generates* a special purpose C++/MEX file and compiles it. This becomes an executable file that you can call directly from MATLAB. 
 
