@@ -61,14 +61,14 @@ axis(AX);
 title('Deformed Mesh');
 ```
 
-Next, we smooth the mesh by calling the sub-routine *FEL_Mesh_Smooth*:
+Next, we smooth the mesh by calling the sub-routine `FEL_Mesh_Smooth`:
 ```matlab
 % optimize mesh vertices
 Num_Sweeps = 30;
 Vtx_Indices_To_Update = setdiff((1:1:size(Vtx_displace,1))',Bdy_Vtx_Indices);
 Vtx_Smooth_1 = FEL_Mesh_Smooth(Vtx_displace,Elem,Vtx_Attach,Vtx_Indices_To_Update,Num_Sweeps);
 ```
-Note: calling *FEL_Mesh_Smooth* requires you to give it the mesh connectivity (and initial vertex positions), the elements attached to each vertex (see `Vtx_Attach`), a list of vertex indices to actually move, and the number of times to loop through the vertex list.  In the example above, we did *not* update the vertices on the boundary of the mesh.
+Note: calling `FEL_Mesh_Smooth` requires you to give it the mesh connectivity (and initial vertex positions), the elements attached to each vertex (see `Vtx_Attach`), a list of vertex indices to actually move, and the number of times to loop through the vertex list.  In the example above, we did *not* update the vertices on the boundary of the mesh.
 
 Finally, we plot the smoothed (optimized) mesh:
 ```matlab
@@ -124,6 +124,6 @@ title('Smoothed Mesh After 2 Gauss-Seidel Iterations');
 ```
 Notice the smoothed mesh looks very nice even though only two iterations were used.  This is because the Gauss-Seidel method is very effective at removing high frequency components from the solution (which a random perturbation necessarily has).
 
-Note: this method is also implemented for 3-D tetrahedral meshes.  The routine *FEL_Mesh_Smooth* is called in _exactly_ the same way.
+Note: this method is also implemented for 3-D tetrahedral meshes.  The routine `FEL_Mesh_Smooth` is called in _exactly_ the same way.
 
 This tutorial can be found in ".\Demo\Mesh_Smoothing_2D" sub-directory of FELICITY.

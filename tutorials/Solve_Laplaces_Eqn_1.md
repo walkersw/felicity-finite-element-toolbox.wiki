@@ -9,7 +9,7 @@ To solve this numerically, we need to create the discrete operators (i.e. matric
 
 #Input File
 
-In the MATLAB editor, create the following m-function and name it *Example_1D.m*: 
+In the MATLAB editor, create the following m-function and name it `Example_1D.m`:
 
 ```matlab
 function MATS = Example_1D()
@@ -44,7 +44,7 @@ Don't worry about what it means just yet (the PDF manual explains more).
 
 #Compile It!
 
-Put the file *Example_1D.m* into a directory that is *in your MATLAB path*. Now define a MATLAB string variable that records that directory name:
+Put the file `Example_1D.m` into a directory that is *in your MATLAB path*. Now define a MATLAB string variable that records that directory name:
 
 ```matlab
 >> Main_Dir = 'C:\Your_Favorite_Directory\'; 
@@ -56,7 +56,7 @@ Now compile it by typing the following command at the MATLAB prompt and press "E
 >> Convert_Mscript_to_MEX(Main_Dir,'Example_1D','Assemble_1D'); 
 ```
 
-Here we named the executable *Assemble_1D* (see next section).
+Here we named the executable `Assemble_1D` (see next section).
 
 #Run It!
 
@@ -83,7 +83,7 @@ Now assemble the matrix representations of the bilinear (and linear) forms by ex
 >> FEM = Assemble_1D([],Omega_Vertices,Omega_Mesh,[],[],P1_DoFmap);
 ```
 
-*FEM* is a MATLAB struct that contains the sparse matrices in alphabetical order based on the names used in the *Example_1D.m* file. Finally, we obtain the solution of the PDE by the following commands:
+`FEM` is a MATLAB struct that contains the sparse matrices in alphabetical order based on the names used in the *Example_1D.m* file. Finally, we obtain the solution of the PDE by the following commands:
 
 ```matlab
 >> A = FEM(2).MAT; % stiffness matrix

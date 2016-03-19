@@ -77,9 +77,9 @@ MATS = MATS.Append_Matrix(Stress_Matrix);
 end
 ```
 
-The space Vector_P2 is for the velocity field.  Scalar_P1 is for the pressure.
+The space `Vector_P2` is for the velocity field.  `Scalar_P1` is for the pressure.
 
-The Linear form BC_Matrix represents the stress boundary condition.  The Stress_Matrix is a symmetric Bilinear form and is the first diagonal block of the saddle point system.  Div_Pressure is a non-symmetric Bilinear form and is the off-diagonal block that captures the divergence free condition.
+The Linear form BC_Matrix represents the stress boundary condition.  The Stress_Matrix is a symmetric Bilinear form and is the first diagonal block of the saddle point system.  `Div_Pressure` is a non-symmetric Bilinear form and is the off-diagonal block that captures the divergence free condition.
 
 BC_Out is a coefficient function that will contain the stress boundary condition.
 

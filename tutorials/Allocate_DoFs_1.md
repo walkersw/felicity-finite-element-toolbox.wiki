@@ -33,7 +33,7 @@ Now generate and compile the DoF allocation code by typing the following command
 FEL_Compile_DoF_Allocate(Main_Dir,'mexDoF_Example_2D',Elem);
 ```
 
-Here we named the executable *mexDoF_Example_2D* (see next section).
+Here we named the executable `mexDoF_Example_2D` (see next section).
 
 #Run It!
 
@@ -61,7 +61,7 @@ Now, allocate the DoFs:
 [P1_DoFmap, P2_DoFmap] = mexDoF_Example_2D(uint32(tr.Triangulation));
 ```
 
-Note: try running "mexDoF_Example_2D" with the wrong number of arguments; it will give you an error message.  But it will also tell you what the inputs should be, and what the outputs are.
+Note: try running `mexDoF_Example_2D` with the wrong number of arguments; it will give you an error message.  But it will also tell you what the inputs should be, and what the outputs are.
 
 You can now display the DoFmaps:
 ```matlab
@@ -74,9 +74,9 @@ disp(P2_DoFmap);
 disp('-----------------------');
 ```
 
-P1_DoFmap is an Mx3 matrix, where M is the number of triangles.  For the mesh in this example, M = 16.  It has 3 columns because there are only 3 independent basis functions in the piecewise linear polynomial space on each triangle.
+`P1_DoFmap` is an Mx3 matrix, where M is the number of triangles.  For the mesh in this example, M = 16.  It has 3 columns because there are only 3 independent basis functions in the piecewise linear polynomial space on each triangle.
 
-P2_DoFmap is an Mx6 matrix.  It has 6 columns because there are 6 independent basis functions in the piecewise quadratic polynomial space on each triangle.
+`P2_DoFmap` is an Mx6 matrix.  It has 6 columns because there are 6 independent basis functions in the piecewise quadratic polynomial space on each triangle.
 
 Row k (of both matrices) corresponds to triangle k in the mesh.
 

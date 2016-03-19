@@ -1,15 +1,15 @@
 Solve Laplace's Equation in 3-D
 ===============================
 
-#Simple Elasticity 3-D
+#Weak Formulation:
 
-Weak Formulation:
+[[https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Simple_Elasticity_3D_weak_formulation.jpg|width=700|alt=Weak Form 3-D Laplace]]
 
-[[https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Laplace_Var_Form.jpg|width=700|alt=Weak Form 3-D Laplace]]
+Note: this is a simple model of elasticity in 3-D.
 
 #Input File
 
-In the MATLAB editor, create the following m-function and name it *MatAssem_Simple_Elasticity_3D.m*: 
+In the MATLAB editor, create the following m-function and name it `MatAssem_Simple_Elasticity_3D.m`:
 
 ```matlab
 function MATS = MatAssem_Simple_Elasticity_3D()
@@ -54,7 +54,7 @@ Here we define the main bilinear form and we define the integral quantity in the
 
 #Compile It!
 
-Put the file *MatAssem_Simple_Elasticity_3D.m* into a directory that is *in your MATLAB path*. Now define a MATLAB string variable that records that directory name:
+Put the file `MatAssem_Simple_Elasticity_3D.m` into a directory that is *in your MATLAB path*. Now define a MATLAB string variable that records that directory name:
 
 ```matlab
 >> Main_Dir = 'C:\Your_Favorite_Directory\'; 
@@ -66,7 +66,7 @@ Now compile it by typing the following command at the MATLAB prompt and press "E
 >> Convert_Mscript_to_MEX(Main_Dir,'MatAssem_Simple_Elasticity_3D','Assemble_Simple_Elasticity_3D'); 
 ```
 
-Here we named the executable *Assemble_Simple_Elasticity_3D* (see next section).
+Here we named the executable `Assemble_Simple_Elasticity_3D` (see next section).
 
 #Run It!
 
@@ -120,7 +120,7 @@ Next, we need the local-to-global Degree-of-Freedom map (DoF map) for the finite
 P1_DoFmap = uint32(Mesh.Triangulation);
 ```
 
-Define the values of a vector-valued ``Displace'' coefficient function:
+Define the values of a vector-valued `Displace' coefficient function:
 ```matlab
 Displace = 0*Mesh.X; % the zero function
 ```
@@ -181,8 +181,6 @@ Integral_Quantity = Recalc_FEM(1).MAT;
 ```
 
 #Plot It
-
-You can plot the solution with the following commands:
 
 ```matlab
 figure;
