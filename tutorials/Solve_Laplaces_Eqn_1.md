@@ -83,7 +83,7 @@ Now assemble the matrix representations of the bilinear (and linear) forms by ex
 >> FEM = Assemble_1D([],Omega_Vertices,Omega_Mesh,[],[],P1_DoFmap);
 ```
 
-`FEM` is a MATLAB struct that contains the sparse matrices in alphabetical order based on the names used in the *Example_1D.m* file. Finally, we obtain the solution of the PDE by the following commands:
+`FEM` is a MATLAB struct that contains the sparse matrices in alphabetical order based on the names used in the `Example_1D.m` file. Finally, we obtain the solution of the PDE by the following commands:
 
 ```matlab
 >> A = FEM(2).MAT; % stiffness matrix

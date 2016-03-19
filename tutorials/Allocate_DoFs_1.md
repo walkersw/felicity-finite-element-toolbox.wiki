@@ -43,7 +43,7 @@ First, load up a 2-D triangle mesh:
 tr = TriRep(Tri,Vtx); % TriRep is a built-in MATLAB class
 ```
 
-For the purposes of illustration, we use the MATLAB class TriRep instead of FELICITY's mesh class.
+For the purposes of illustration, we use the MATLAB class `TriRep` instead of FELICITY's mesh class.
 
 Plot the mesh:
 ```matlab
