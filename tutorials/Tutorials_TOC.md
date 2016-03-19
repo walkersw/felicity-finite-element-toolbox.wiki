@@ -10,8 +10,8 @@ This page gives a brief how-to on using the FELICITY toolbox. See the FELICITY (
 
 * [Mesh Classes](../wiki/Tutorial_Meshes_1).
 * [Solve Laplace's Equation](../wiki/Solve_Laplaces_Eqn_1).
-* [Allocate_DoFs_1].
-* [Mesh_Smoothing_1].
+* [Allocating Degrees-of-Freedom (DoFs)](../wiki/Allocate_DoFs_1).
+* [Smoothing Meshes](../wiki/Mesh_Smoothing_1).
 
 #Advanced Tutorials
 
