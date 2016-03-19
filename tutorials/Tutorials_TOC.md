@@ -15,8 +15,8 @@ This page gives a brief how-to on using the FELICITY toolbox. See the FELICITY (
 
 #Advanced Tutorials
 
-* [Solve_Simple_Elasticity_3D_1].
-* [Solve_Stokes_2D_1].
+* [Solve Simple Elasticity Model](../wiki/Solve_Simple_Elasticity_3D_1).
+* [Solve the Stokes Equations in 2-D](../wiki/Solve_Stokes_2D_1).
 * [Managing_DoFs_1].
 * [Managing_DoFs_2].
 * [Tutorial_Interpolation_1].

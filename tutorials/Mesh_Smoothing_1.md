@@ -82,7 +82,7 @@ title('Smoothed Mesh After 30 Gauss-Seidel Iterations');
 ```
 Notice that it took 30 iterations to achieve a reasonably uniform mesh.  This is because the Gauss-Seidel method is used.
 
-= Example: Random Perturbation =
+#Example: Random Perturbation
 
 Now lets apply a random displacement of the vertex positions:
 ```matlab
