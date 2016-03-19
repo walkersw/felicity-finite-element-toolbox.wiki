@@ -19,9 +19,9 @@ This page gives a brief how-to on using the FELICITY toolbox. See the FELICITY (
 * [Solve the Stokes Equations in 2-D](../wiki/Solve_Stokes_2D_1).
 * [Managing Degrees-of-Freedom (DoFs): Part 1](../wiki/Managing_DoFs_1).
 * [Managing Degrees-of-Freedom (DoFs): Part 2](../wiki/Managing_DoFs_2).
-* [Tutorial_Interpolation_1].
-* [Laplace_On_Cube_3D_1].
-* [Mesh_Generation_With_Solving_PDE_1].
+* [Interpolating Finite Element Data](../wiki/Tutorial_Interpolation_1).
+* [Solving the 3-D Laplace Equation](../wiki/Laplace_On_Cube_3D_1).
+* [Mesh Generation and Solving a PDE](../wiki/Mesh_Generation_With_Solving_PDE_1).
 
 #Miscellaneous Utilities
 

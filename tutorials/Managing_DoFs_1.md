@@ -7,7 +7,7 @@ This is a simple tutorial on how to manage and sift through DoFs using the Finit
 
 Consider a Degree-of-Freedom (DoF) allocation on a simple two triangle mesh:
 
-[[https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Tutorial_Managing_DoFs_Ex_P2.jpg|width=410|alt=DoF Allocation]]
+[[https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Tutorial_Managing_DoFs_Ex_P2.jpg|width=320|alt=DoF Allocation]]
 
 ##Scalar-Valued Finite Element Space
 
@@ -30,11 +30,11 @@ See Section 6.4 of the PDF manual for more info.
 For a tensor-valued space (such as when you are approximating a vector field), the DoFmap is a little more complicated.  Suppose the functions in our finite element space are vector-valued with two components.  Then the DoFmap decomposes into two parts:
 
 ```matlab
-DoFmap for component #1:
+% DoFmap for component #1:
 T_1 : 1 2 3 8 6 5
 T_2 : 1 3 4 9 7 6
 
-DoFmap for component #2:
+% DoFmap for component #2:
 T_1 : 10 11 12 17 15 14
 T_2 : 10 12 13 18 16 15
 ```
