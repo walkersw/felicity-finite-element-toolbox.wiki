@@ -25,7 +25,7 @@ This page gives a brief how-to on using the FELICITY toolbox. See the FELICITY (
 
 #Miscellaneous Utilities
 
-* [Mesh_Generation_with_TIGER_1].
-* [Mesh_Generation_with_TIGER_2].
-* [Quadtree_Example_1].
-* [Computing_Closest_Points_To_Surface_Mesh_1].
+* [Mesh Generation With TIGER: Part 1](../wiki/Mesh_Generation_with_TIGER_1).
+* [Mesh Generation With TIGER: Part 2](../wiki/Mesh_Generation_with_TIGER_2).
+* [Quadtree Implementation](../wiki/Quadtree_Example_1).
+* [Find Closest Points on a Surface Mesh](../wiki/Computing_Closest_Points_To_Surface_Mesh_1).
