@@ -39,6 +39,6 @@ Then download the FELICITY package and only keep this sub-directory:
 ```
 ./FELICITY/Static_Codes/Isosurface_Meshing
 ```
-Next, `run compile_mex_2D_mesh_tiger_code`, `compile_mex_3D_mesh_tiger_code` to compile the C++ code.
+Next, run `compile_mex_2D_mesh_tiger_code`, `compile_mex_3D_mesh_tiger_code` to compile the C++ code.
 
 Then look at the tutorial: [Mesh Generation With TIGER: Part 1](../wiki/Mesh_Generation_with_TIGER_1).
