@@ -33,4 +33,12 @@ This is a MATLAB/C++ code for solving PDEs that are discretized by a finite elem
 
 Please see the manual (PDF) in the .zip file for more information.
 
+#Hey, I Just Want The Mesh Generator
 
+Then download the FELICITY package and only keep this sub-directory:
+```
+./FELICITY/Static_Codes/Isosurface_Meshing
+```
+Next, `run compile_mex_2D_mesh_tiger_code`, `compile_mex_3D_mesh_tiger_code` to compile the C++ code.
+
+Then look at the tutorial: [Mesh Generation With TIGER: Part 1](../wiki/Mesh_Generation_with_TIGER_1).
