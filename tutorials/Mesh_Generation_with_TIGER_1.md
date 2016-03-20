@@ -5,7 +5,7 @@ This is a tutorial on generating unstructured meshes of domains described by iso
 
 #Introduction
 
-FELICITY provides an algorithm for generating unstructured (triangle and tetrahedral) meshes with *guaranteed* angle bounds.  In 3-D, the dihedral angles are mathematically guaranteed to be between 8.54 degrees and 164.18 degrees.  Hence, meshes can be generated _robustly_.  And it is very *fast*!
+FELICITY provides an algorithm for generating unstructured (triangle and tetrahedral) meshes with *guaranteed* angle bounds.  In 3-D, the dihedral angles are mathematically guaranteed to be between *8.54* degrees and *164.18* degrees.  Hence, meshes can be generated _robustly_.  And it is very *fast*!
 
 *Caveat:* The method only creates meshes of _interior_ regions.  For example, you can mesh a sphere with an internal spherical hole.  But you cannot mesh a sphere with an internal boundary that conforms to a smaller sphere.  In this case, the angle bounds are not guaranteed.
 
