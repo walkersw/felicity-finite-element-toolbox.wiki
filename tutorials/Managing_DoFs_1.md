@@ -20,8 +20,7 @@ T_2 : 1 3 4 9 7 6
 
 This is the so-called Degree-of-Freedom map (*DoFmap*) for the finite element space defined on the mesh in the above figure. In this case, the total number of global DoFs is nine.
 
-DoFmaps are stored as matrices in MATLAB. Each row of the DoFmap corresponds to a mesh element (e.g. triangle), and each column corresponds to the local DoFs for that element.  For example, column #2 of the DoFmap gives the global DoF indices for local basis function
-#2 of all the elements.
+DoFmaps are stored as matrices in MATLAB. Each row of the DoFmap corresponds to a mesh element (e.g. triangle), and each column corresponds to the local DoFs for that element.  For example, column #2 of the DoFmap gives the global DoF indices for local basis function #2 of all the elements.
 
 See Section 6.4 of the PDF manual for more info.
 
