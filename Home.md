@@ -26,7 +26,7 @@ This is a MATLAB/C++ code for solving PDEs that are discretized by a finite elem
 * Generic mesh classes that implement some useful mesh routines, such as 1-D and 2-D adaptive mesh refinement.
 * Some mesh generation utilities (see below).
 * MATLAB classes for managing FEM spaces.
-* H(div) elements are implemented.
+* H(div) and H(curl) elements are implemented.
 * Support for finite element interpolation in 1-D, 2-D, and 3-D.
 * Efficient C++ implementations of bitree, quadtree, and octree; useful for nearest neighbor searching.
 * Efficient closest point searching of simplex meshes. This includes finding closest points on surface meshes in 3-D.
