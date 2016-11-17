@@ -132,7 +132,7 @@ You can also plot it with some fancy lighting and shading:
 ```matlab
 % make a nice plot of surface
 figure;
-p2 = patch('Vertices', MT.X, 'Faces', FACES);
+p2 = patch('Vertices', MT.Points, 'Faces', FACES);
 PURPLE = 2.5*[36 0 84]/255; % brighten it
 set(p2,'FaceColor',PURPLE,'EdgeColor','none');
 %set(p2,'FaceColor','magenta','EdgeColor','none');

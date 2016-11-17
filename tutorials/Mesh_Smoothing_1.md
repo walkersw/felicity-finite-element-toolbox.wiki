@@ -24,7 +24,7 @@ At the MATLAB prompt (or in a script file) type the following:
 % create mesh of unit square
 N_pts = 30+1;
 [Elem, Vtx] = bcc_triangle_mesh(N_pts,N_pts);
-TR = TriRep(Elem,Vtx);
+TR = triangulation(Elem,Vtx);
 fB = TR.freeBoundary;
 Bdy_Vtx_Indices = unique(fB(:));
 Vtx_Attach = TR.vertexAttachments;

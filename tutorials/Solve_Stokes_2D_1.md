@@ -114,7 +114,7 @@ Bdy_Edges = Mesh.freeBoundary();
 Mesh = Mesh.Append_Subdomain('1D','Bdy',Bdy_Edges);
 
 % get centroids of boundary edges
-EE_center = (1/2) * (Mesh.X(Bdy_Edges(:,1),:) + Mesh.X(Bdy_Edges(:,2),:));
+EE_center = (1/2) * (Mesh.Points(Bdy_Edges(:,1),:) + Mesh.Points(Bdy_Edges(:,2),:));
 
 % find edges on top
 Top_Mask = (EE_center(:,2) > 1 - 1e-5);
@@ -136,7 +136,7 @@ Mesh = Mesh.Append_Subdomain('1D','Outlet',Out_Edges);
 
 Next, we need the local-to-global Degree-of-Freedom map (DoF map) for the finite element spaces. Since we are using piecewise linear continuous basis functions for the pressure, we can simply type:
 ```matlab
-Pressure_DoFmap = uint32(Mesh.Triangulation);
+Pressure_DoFmap = uint32(Mesh.ConnectivityList);
 ```
 
 For the velocity space, it will behoove us to use another FELICITY class `FiniteElementSpace`.  Enter the following into MATLAB:
@@ -148,7 +148,7 @@ This class allows us to extract DoFs that are attached to embedded sub-domains.
 
 Now, allocate the DoFs for the velocity field and store them in the `P2_Lagrange_Space` object:
 ```matlab
-Lag_P2_DoFmap = uint32(mex_DoF_Lagrange_P2_Allocator_2D(uint32(Mesh.Triangulation)));
+Lag_P2_DoFmap = uint32(mex_DoF_Lagrange_P2_Allocator_2D(uint32(Mesh.ConnectivityList)));
 P2_Lagrange_Space = P2_Lagrange_Space.Set_DoFmap(Mesh,Lag_P2_DoFmap);
 ```
 Note: only the first component (x-component) of the velocity Degrees-of-Freedom (DoFs) are explicitly stored.  Obtaining the y-component DoFs is easy: just shift the indices by the number of x-component nodes (see the PDE solve part of this tutorial).
@@ -172,7 +172,7 @@ BC_Out_Values = 0*P2_X; % set to the zero vector
 
 Now assemble the matrices:
 ```matlab
-FEM = mex_Stokes_2D_assemble([],Mesh.X,uint32(Mesh.Triangulation),[],Subdomain_Embed,...
+FEM = mex_Stokes_2D_assemble([],Mesh.Points,uint32(Mesh.ConnectivityList),[],Subdomain_Embed,...
       Pressure_DoFmap,P2_Lagrange_Space.DoFmap,BC_Out_Values);
 ```
 and put the `FEM` data into a special object to allow for easy access of the sparse matrix data:
@@ -282,7 +282,7 @@ axis equal;
 axis(AX);
 
 subplot(2,2,3);
-h3 = trisurf(Mesh.Triangulation,Mesh.X(:,1),Mesh.X(:,2),Pressure_Soln);
+h3 = trisurf(Mesh.ConnectivityList,Mesh.Points(:,1),Mesh.Points(:,2),Pressure_Soln);
 shading interp;
 title('Pressure Solution','FontSize',14);
 set(gca,'FontSize',14);

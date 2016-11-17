@@ -104,7 +104,7 @@ Note: you can also set `Cell_Indices` to an empty matrix.  In this case, the cod
 
 Now we run the MEX file we generated before:
 ```matlab
-SEARCH = mex_Point_Search(Mesh.X,uint32(Mesh.Triangulation),[],[],Given_Points);
+SEARCH = mex_Point_Search(Mesh.Points,uint32(Mesh.ConnectivityList),[],[],Given_Points);
 ```
 
 The output `SEARCH` is a struct of the form:
@@ -126,8 +126,7 @@ In addition, the coordinates of the closest point *with respect to the enclosing
 Of course, we can convert these local coordinates to coordinates in the global space:
 ```matlab
 % get global coordinates of the "found" closest points on sphere
-BC = Mesh.refToBary(Local_Ref_Coord);
-XC = Mesh.baryToCart(CI, BC);
+XC = Mesh.referenceToCartesian(CI,Local_Ref_Coord);
 ```
 
 And we can now plot it:

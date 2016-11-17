@@ -4,7 +4,7 @@ How to Install FELICITY
 Introduction
 ------------
 
-Installing FELICITY mostly involves unzipping it to a directory, configuring the MATLAB path, and running some tests to verify that it works on your system.
+Installing FELICITY mostly involves unzipping it to a directory, configuring the MATLAB path, and running some tests to verify that it works on your system.  Note: you can download it [here](http://www.mathworks.com/matlabcentral/fileexchange/31141-felicity).
 
 #Details
 

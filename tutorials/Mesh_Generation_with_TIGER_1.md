@@ -144,10 +144,11 @@ where `f` is the level set function value.  Note: we always assume we are meshin
 We use a FELICITY provided MATLAB class to define the sphere:
 ```matlab
 LS = LS_Sphere();
-LS.Param.cx  = 0.5;
-LS.Param.cy  = 0.5;
-LS.Param.cz  = 0.5;
-LS.Param.rad = 0.1;
+LS.Param.cx   = 0.5;
+LS.Param.cy   = 0.5;
+LS.Param.cz   = 0.5;
+LS.Param.rad  = 0.1;
+LS.Param.sign = 1;
 ```
 The sphere has radius 0.1, and it is centered at (0.5,0.5,0.5).
 

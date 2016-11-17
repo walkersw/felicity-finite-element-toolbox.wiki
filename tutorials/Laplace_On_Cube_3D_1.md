@@ -73,20 +73,20 @@ Mesh = Mesh.Append_Subdomain('2D','Bdy',Bdy_Faces);
 
 Next, define the local-to-global Degree-of-Freedom map (DoF map) for the finite element space. Since we are using piecewise linear continuous basis functions for the solution, we can simply type:
 ```matlab
-P1_Space_DoFmap = uint32(Mesh.Triangulation);
+P1_Space_DoFmap = uint32(Mesh.ConnectivityList);
 ```
 
 Now assemble the matrix from *scratch*:
 ```matlab
 tic
-FEM = mex_Laplace_On_Cube_3D_assemble([],Mesh.X,P1_Space_DoFmap,[],[],P1_Space_DoFmap);
+FEM = mex_Laplace_On_Cube_3D_assemble([],Mesh.Points,P1_Space_DoFmap,[],[],P1_Space_DoFmap);
 toc
 ```
 
 Now assemble the matrix *again* using the known sparsity structure:
 ```matlab
 tic
-FEM = mex_Laplace_On_Cube_3D_assemble(FEM,Mesh.X,P1_Space_DoFmap,[],[],P1_Space_DoFmap);
+FEM = mex_Laplace_On_Cube_3D_assemble(FEM,Mesh.Points,P1_Space_DoFmap,[],[],P1_Space_DoFmap);
 toc
 ```
 Note that we input the`FEM` struct into the first argument of the matrix assembler code.  Also notice that re-assembly is *much faster*.  This is useful when solving *time-dependent* problems.
@@ -99,7 +99,7 @@ disp('----> set u = sin(2*pi*x) + cos(2*pi*y) + sin(2*pi*z) on Bdy.');
 % get Bdy Degrees-of-Freedom (DoF)
 Bdy_Nodes = unique(Bdy_Faces(:));
 % get Bdy DoF coordinates
-Bdy_XC = Mesh.X(Bdy_Nodes,:);
+Bdy_XC = Mesh.Points(Bdy_Nodes,:);
 Soln(Bdy_Nodes,1) = sin(2*pi*Bdy_XC(:,1)) + cos(2*pi*Bdy_XC(:,2)) + sin(2*pi*Bdy_XC(:,3));
 RHS = 0*Soln;
 RHS = RHS - A * Soln;
@@ -151,7 +151,7 @@ For a large 3-D elliptic PDE problem, AGMG is *much faster* than backslash.  Not
 You can plot the solution with the following commands:
 ```matlab
 figure;
-h1 = trisurf(Bdy_Faces,Mesh.X(:,1),Mesh.X(:,2),Mesh.X(:,3),Soln(:,1));
+h1 = trisurf(Bdy_Faces,Mesh.Points(:,1),Mesh.Points(:,2),Mesh.Points(:,3),Soln(:,1));
 title('Boundary Mesh and Boundary Condition','FontSize',12);
 set(gca,'FontSize',14);
 AX = [0 1 0 1 0 1];

@@ -90,7 +90,7 @@ Next, define various sub-domains of \Omega:
 Bdy_Faces = Mesh.freeBoundary();
 Mesh = Mesh.Append_Subdomain('2D','Bdy',Bdy_Faces);
 % get centroids of boundary triangles
-FF_center = (1/3) * (Mesh.X(Bdy_Faces(:,1),:) + Mesh.X(Bdy_Faces(:,2),:) + Mesh.X(Bdy_Faces(:,3),:));
+FF_center = (1/3) * (Mesh.Points(Bdy_Faces(:,1),:) + Mesh.Points(Bdy_Faces(:,2),:) + Mesh.Points(Bdy_Faces(:,3),:));
 % find faces on top
 Top_Mask = (FF_center(:,3) > 1 - 1e-5);
 Top_Faces = Bdy_Faces(Top_Mask,:);
@@ -104,8 +104,8 @@ Mesh = Mesh.Append_Subdomain('2D','Bottom',Bot_Faces);
 Also, define the sub-domain \Sigma:
 ```matlab
 % find vertices on the edge segment: (0,0,1) - (0,0,0)
-Col_Edge_Vtx_Mask = (Mesh.X(:,1) < 0 + 1e-5) & (Mesh.X(:,2) < 0 + 1e-5);
-Col_Edge_Vtx = Mesh.X(Col_Edge_Vtx_Mask,:);
+Col_Edge_Vtx_Mask = (Mesh.Points(:,1) < 0 + 1e-5) & (Mesh.Points(:,2) < 0 + 1e-5);
+Col_Edge_Vtx = Mesh.Points(Col_Edge_Vtx_Mask,:);
 All_Vtx_Indices = (1:1:Mesh.Num_Vtx)';
 Col_Edge_Vtx_Indices = All_Vtx_Indices(Col_Edge_Vtx_Mask);
 [Col_Edge_Vtx, I1] = sortrows(Col_Edge_Vtx,3); % sort in ascending order along z
@@ -117,12 +117,12 @@ Mesh = Mesh.Append_Subdomain('1D','Sigma',Col_Edge_Data);
 
 Next, we need the local-to-global Degree-of-Freedom map (DoF map) for the finite element space. Since we are using piecewise linear continuous basis functions, we can simply type:
 ```matlab
-P1_DoFmap = uint32(Mesh.Triangulation);
+P1_DoFmap = uint32(Mesh.ConnectivityList);
 ```
 
 Define the values of a vector-valued `Displace' coefficient function:
 ```matlab
-Displace = 0*Mesh.X; % the zero function
+Displace = 0*Mesh.Points; % the zero function
 ```
 
 Create sub-domain embedding data structures.  This is so the matrix assembly code knows how \Sigma is embedded in \Omega:
@@ -134,7 +134,7 @@ Subdomain_Embed = Mesh.Generate_Subdomain_Embedding_Data(DoI_Names);
 Now assemble the matrices:
 
 ```matlab
-FEM = Assemble_Simple_Elasticity_3D([],Mesh.X,uint32(Mesh.Triangulation),[],Subdomain_Embed,P1_DoFmap,Displace);
+FEM = Assemble_Simple_Elasticity_3D([],Mesh.Points,uint32(Mesh.ConnectivityList),[],Subdomain_Embed,P1_DoFmap,Displace);
 ```
 
 `FEM` is a MATLAB struct that contains the sparse matrices. Finally, we obtain the solution of the PDE by the following commands.
@@ -173,7 +173,7 @@ Displace(:) = Soln; % put displacement solution back into 3-D vector form
 
 Next, compute the integral quantity
 ```matlab
-Recalc_FEM = Assemble_Simple_Elasticity_3D([],Mesh.X,uint32(Mesh.Triangulation),...
+Recalc_FEM = Assemble_Simple_Elasticity_3D([],Mesh.Points,uint32(Mesh.ConnectivityList),...
              [],Subdomain_Embed,P1_DoFmap,Displace);
 
 % value of this 1x1 matrix should be 0.05
@@ -194,7 +194,7 @@ axis equal;
 axis(AX);
 
 subplot(1,2,2);
-New_Mesh = Mesh.Set_X(Mesh.X + Displace); % make a new displaced mesh
+New_Mesh = Mesh.Set_Points(Mesh.Points + Displace); % make a new displaced mesh
 h2 = New_Mesh.Plot;
 title('Deformed Mesh','FontSize',14);
 set(gca,'FontSize',14);

@@ -75,7 +75,7 @@ i.e. the mesh consists of two triangles. Next, define the piecewise quadratic fi
 % define FE space
 P2_RefElem = ReferenceFiniteElement(lagrange_deg2_dim2(),1,true);
 P2_Lagrange_Space = FiniteElementSpace('Scalar_P2', P2_RefElem, Mesh, 'Omega');
-P2_DoFmap = uint32(Setup_Lagrange_P2_DoFmap(Mesh.Triangulation,[]));
+P2_DoFmap = uint32(Setup_Lagrange_P2_DoFmap(Mesh.ConnectivityList,[]));
 P2_Lagrange_Space = P2_Lagrange_Space.Set_DoFmap(Mesh,P2_DoFmap);
 P2_X = P2_Lagrange_Space.Get_DoF_Coord(Mesh); % get coordinates of P2 DoFs
 ```
@@ -118,7 +118,7 @@ The format requires the interpolation point data to be stored in a MATLAB cell a
 
 Now use the executable that was generated before. Run the following at the MATLAB prompt (or insert after the above code in a script):
 ```matlab
-INTERP = Interp_2D(Mesh.X,uint32(Mesh.Triangulation),[],[],Omega_Interp_Data,P2_DoFmap,p_val);
+INTERP = Interp_2D(Mesh.Points,uint32(Mesh.ConnectivityList),[],[],Omega_Interp_Data,P2_DoFmap,p_val);
 ```
 Recall that we named the MEX file `Interp_2D`. In general, if you try to run the MEX file with the incorrect number of arguments, it will give you an error message but it will also tell you what the inputs should be.
 
@@ -150,16 +150,14 @@ Tri_Indices_2(~BOT_TRI) = 2; % top triangle cell index
 
 Then, we must convert the global grid coordinates to local reference coordinates:
 ```matlab
-BaryCentric = Mesh.cartToBary(Tri_Indices_2, Interp_Pts_2);
-Ref_Coord_2 = Mesh.baryToRef(BaryCentric);
+Ref_Coord_2 = Mesh.cartesianToReference(Tri_Indices_2,Interp_Pts_2);
 Omega_Interp_Data_2 = {uint32(Tri_Indices_2), Ref_Coord_2};
 ```
-Note: `cartToBary` is a built-in MATLAB command under `TriRep`; `baryToRef` is a command built into the FELICITY mesh classes.
 
 Execute the interpolation code again:
 ```matlab
 % interpolate!
-INTERP_2 = Interp_2D(Mesh.X,uint32(Mesh.Triangulation),[],[],Omega_Interp_Data_2,P2_DoFmap,p_val);
+INTERP_2 = Interp_2D(Mesh.Points,uint32(Mesh.ConnectivityList),[],[],Omega_Interp_Data_2,P2_DoFmap,p_val);
 Interp_Values = INTERP_2(1).DATA{1,1};
 ```
 

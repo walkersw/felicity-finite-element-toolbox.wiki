@@ -40,15 +40,15 @@ Here we named the executable `mexDoF_Example_2D` (see next section).
 First, load up a 2-D triangle mesh:
 ```matlab
 [Vtx, Tri] = Standard_Triangle_Mesh_Test_Data();
-tr = TriRep(Tri,Vtx); % TriRep is a built-in MATLAB class
+tr = triangulation(Tri,Vtx); % triangulation is a built-in MATLAB class
 ```
 
-For the purposes of illustration, we use the MATLAB class `TriRep` instead of FELICITY's mesh class.
+For the purposes of illustration, we use the MATLAB class `triangulation` instead of FELICITY's mesh class.
 
 Plot the mesh:
 ```matlab
 figure;
-p1 = trimesh(tr.Triangulation,tr.X(:,1),tr.X(:,2),0*tr.X(:,2));
+p1 = trimesh(tr.ConnectivityList,tr.Points(:,1),tr.Points(:,2),0*tr.Points(:,2));
 view(2);
 axis equal;
 shading interp;
@@ -58,7 +58,7 @@ title('Sample Mesh for Automatic DoF Allocation Test');
 
 Now, allocate the DoFs:
 ```matlab
-[P1_DoFmap, P2_DoFmap] = mexDoF_Example_2D(uint32(tr.Triangulation));
+[P1_DoFmap, P2_DoFmap] = mexDoF_Example_2D(uint32(tr.ConnectivityList));
 ```
 
 Note: try running `mexDoF_Example_2D` with the wrong number of arguments; it will give you an error message.  But it will also tell you what the inputs should be, and what the outputs are.

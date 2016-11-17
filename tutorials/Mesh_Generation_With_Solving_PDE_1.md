@@ -152,7 +152,7 @@ First, we use basic geometric information to identify `Gamma`:
 % find subdomains
 Bdy_of_Omega = Mesh.freeBoundary(); % set of edges
 % find the outer part: Gamma
-Bdy_of_Omega_MidPt = 0.5 * (Mesh.X(Bdy_of_Omega(:,1),:) + Mesh.X(Bdy_of_Omega(:,2),:));
+Bdy_of_Omega_MidPt = 0.5 * (Mesh.Points(Bdy_of_Omega(:,1),:) + Mesh.Points(Bdy_of_Omega(:,2),:));
 Bdy_of_Omega_MAG = sqrt(sum(Bdy_of_Omega_MidPt.^2,2));
 Outer_Mask  = (Bdy_of_Omega_MAG > 0.65);
 Gamma_Edges = Bdy_of_Omega(Outer_Mask,:);
@@ -188,7 +188,7 @@ Subdomain_Embed = Mesh.Generate_Subdomain_Embedding_Data(DoI_Names);
 
 First, define the DoFmap using the triangulation:
 ```matlab
-P1_Space_DoFmap = uint32(Mesh.Triangulation);
+P1_Space_DoFmap = uint32(Mesh.ConnectivityList);
 ```
 Recall the comment before about `Remove_Unused_Vertices`.
 
@@ -212,7 +212,7 @@ P1_Lagrange_Space = P1_Lagrange_Space.Set_Fixed_Subdomains(Mesh,{'Sigma_1', 'Sig
 
 Call the executable that you generated before:
 ```matlab
-FEM = mex_Mesh_Gen_With_Solving_PDE_assemble([],Mesh.X,P1_Space_DoFmap,[],Subdomain_Embed,P1_Lagrange_Space.DoFmap);
+FEM = mex_Mesh_Gen_With_Solving_PDE_assemble([],Mesh.Points,P1_Space_DoFmap,[],Subdomain_Embed,P1_Lagrange_Space.DoFmap);
 ```
 
 ##Setup Linear System
@@ -258,7 +258,7 @@ Soln(FreeDoFs,1) = A(FreeDoFs,FreeDoFs) \ RHS(FreeDoFs,1);
 Finally, plot the solution:
 ```matlab
 figure;
-h1 = trisurf(Mesh.Triangulation,Mesh.X(:,1),Mesh.X(:,2),Soln);
+h1 = trisurf(Mesh.ConnectivityList,Mesh.Points(:,1),Mesh.Points(:,2),Soln);
 shading interp;
 title('Solution on \Omega','FontSize',14);
 set(gca,'FontSize',14);
