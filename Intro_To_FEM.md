@@ -9,7 +9,7 @@ So here are some suggestions on ways to familiarize yourself with the Finite Ele
 
 #Resources Available
 
-##Laplace's Equation in MATLAB
+## Laplace's Equation in MATLAB
 
 I highly recommend starting by reading this:
 
