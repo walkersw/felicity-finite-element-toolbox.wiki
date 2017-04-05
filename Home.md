@@ -10,7 +10,7 @@ See the MATLAB central file exchange to download the toolbox (.zip file):
 
 http://www.mathworks.com/matlabcentral/fileexchange/31141-felicity
 
-#Introduction
+# Introduction
 
 This is a MATLAB/C++ code for solving PDEs that are discretized by a finite element method on unstructured simplex grids. It uses a Domain-Specific-Language (DSL) to help streamline implementation of FE discretizations (e.g. matrix assembly) by automatic code generation. The resultant sparse matrices can be manipulated by MATLAB for ease in solving a PDE on a triangular (or tetrahedral) mesh.
 
