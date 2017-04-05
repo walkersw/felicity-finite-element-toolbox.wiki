@@ -3,13 +3,13 @@ Mesh Generation With TIGER: Part 2
 
 This is a tutorial on generating unstructured meshes of polygons and surface meshes.
 
-#Introduction
+# Introduction
 
 The TIGER algorithm can also mesh domains described by a closed polygonal curve or a water-tight polyhedral surface.
 
 Note: the output mesh from the TIGER algorithm will not have the same vertices as the polygon or polyhedral surface used to describe the domain.  Also, you can only use bisection to compute the cut points.
 
-#Example in 2-D
+# Example in 2-D
 
 We shall use the class `Polygon_Mesh` located in
 ```matlab
@@ -17,7 +17,7 @@ We shall use the class `Polygon_Mesh` located in
 ```
 to create a 2-D mesh of the domain.
 
-##Create Polygonal Mesh
+## Create Polygonal Mesh
 
 First, sample a parametric curve:
 ```matlab
@@ -37,7 +37,7 @@ Then, create a Level Set object:
 LS = Polygon_Mesh(Vtx,Edge);
 ```
 
-##Mesh It!
+## Mesh It!
 
 Create the 2-D Mesher:
 ```matlab
@@ -53,7 +53,7 @@ MG = MG.Get_Cut_Info(LS);
 [TRI, VTX] = MG.run_mex(LS);
 ```
 
-##View It
+## View It
 
 Plot the result:
 ```matlab
@@ -68,7 +68,7 @@ It should look like this:
 
 [[https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Star_Mesh_Polygon.jpg|width=500|alt=Star Mesh]]
 
-#Example in 3-D
+# Example in 3-D
 
 We shall use the class `Surface_Mesh` located in
 ```matlab
@@ -76,7 +76,7 @@ We shall use the class `Surface_Mesh` located in
 ```
 to create a 3-D mesh of the domain.
 
-##Load Surface Mesh
+## Load Surface Mesh
 
 For simplicity, we will use a surface mesh that is included with FELICITY:
 ```matlab
@@ -85,7 +85,7 @@ LS = Surface_Mesh(BT.VTX,BT.TRI);
 clear BT;
 ```
 
-##Mesh It!
+## Mesh It!
 
 Create the 3-D Mesher:
 ```matlab
@@ -108,7 +108,7 @@ MT = MeshTetrahedron(TET, VTX, 'Bumpy Torus');
 FACES = MT.freeBoundary;
 ```
 
-##View It
+## View It
 
 Plot the result:
 ```matlab
