@@ -33,6 +33,25 @@ This is a MATLAB/C++ code for solving PDEs that are discretized by a finite elem
 
 Please see the manual (PDF) in the .zip file for more information.
 
+# Citing FELCITY
+
+If you use this toolbox in your work, then you must acknowledge it.  Please cite this wiki website and/or the MATLAB central file exchange URL for FELICITY (bibtex entries are below).  A paper will be forthcoming.
+```
+@WWW{Walker_FEL_Wiki2017,
+  author = {Shawn W. Walker},
+  title  = {FELICITY Wiki Documentation},
+  year   = {2017},
+  url    = {https://github.com/walkersw/felicity-finite-element-toolbox/wiki},
+}
+
+@WWW{FELICITY_REF,
+  author       = {Shawn W. Walker},
+  title        = {{FELICITY}: {F}inite {EL}ement {I}mplementation and {C}omputational {I}nterface {T}ool for {Y}ou},
+  url          = {http://www.mathworks.com/matlabcentral/fileexchange/31141-felicity},
+  howpublished = {http://www.mathworks.com/matlabcentral/fileexchange/31141-felicity},
+}
+```
+
 # Hey, I Just Want The Mesh Generator
 
 Then download the FELICITY package and only keep this sub-directory:
