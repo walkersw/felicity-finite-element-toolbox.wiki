@@ -177,9 +177,9 @@ else
 end
 % END: define the higher order domain
 ```
-Method 1 is the simplest, but it requires mapping from the unit square to the curved domain (so `Geo_Points` is not a small perturbation).  Furthermore, Method 1 has *all* of the elements being curved.
+*Method 1* is the simplest, but it requires mapping from the unit square to the curved domain (so `Geo_Points` is not a small perturbation).  Furthermore, Method 1 has *all* of the elements being curved.
 
-Method 2 has the base mesh being a piecewise linear approximation of the curved domain; thus, the P2 function `Geo_Points` is a small perturbation of the piecewise linear approximation.  Indeed, only the triangles with an edge on the bottom or top boundary are curved; all other triangles are actually straight, even though a P2 mapping is used.
+*Method 2* has the base mesh being a piecewise linear approximation of the curved domain; thus, the P2 function `Geo_Points` is a small perturbation of the piecewise linear approximation.  Indeed, only the triangles with an edge on the bottom or top boundary are curved; all other triangles are actually straight, even though a P2 mapping is used.
 
 Depending on the situation, one method may be more useful than another.
 
