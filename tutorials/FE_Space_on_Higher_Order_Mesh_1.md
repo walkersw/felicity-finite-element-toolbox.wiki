@@ -10,13 +10,11 @@ Note: this example can be run using the script `test_Curved_Domain_2D.m` located
 
 # Domain Definition
 
-We will define a piecewise quadratic triangulation of the following parameterized domain
-
+We will define a piecewise quadratic triangulation of the following parameterized domain:
 [[https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Curved_Domain_Param.jpg|width=320|alt=Curved Domain Param]]
 
-which looks like
-
-[[https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Curved_Domain_Diagram.jpg|width=320|alt=Curved Domain Diagram]]
+A piecewise linear mesh approximation of the above domain is shown below:
+[[https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Curved_Domain_Diagram.jpg|width=200|alt=Curved Domain Diagram]]
 
 # Example Finite Element Forms
 
