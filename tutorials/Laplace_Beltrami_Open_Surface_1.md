@@ -34,7 +34,7 @@ We will define a continuous piecewise quadratic (Lagrange) finite element space 
 # Finite Element Formulation
 
 We wish to solve the following problem:
-<img src="https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Laplace_Beltrami_Open_Surface_Discrete_Form.jpg" width="500" alt="Discrete Formulation">
+<img src="https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Laplace_Beltrami_Open_Surface_Discrete_Form.jpg" width="600" alt="Discrete Formulation">
 
 ## Finite Element Forms
 
@@ -369,7 +369,7 @@ lambda_h = Soln(V_Num+1:end,1);
 % define exact normal and tangent vectors on dGamma
 NV_func = @(u,v) [-u ./ sqrt(u.^2 + v.^2 + 1), v ./ sqrt(u.^2 + v.^2 + 1), 1 ./ sqrt(u.^2 + v.^2 + 1)];
 TV_func = @(u,v) [-v ./ sqrt(u.^2 + v.^2 + 4*u.^2.*v.^2), u ./ sqrt(u.^2 + v.^2 + 4*u.^2.*v.^2), -2*u.*v ./ sqrt(u.^2 + v.^2 + 4*u.^2.*v.^2)];
-% interpolate normal and tangent vectors using the G_Space
+% interpolate normal and tangent vectors using the G_Space nodal coordinates
 NV_h = NV_func(Geo_Points(:,1),Geo_Points(:,2));
 TV_h = TV_func(Geo_Points(:,1),Geo_Points(:,2));
 ```
