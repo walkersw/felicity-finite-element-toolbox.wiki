@@ -15,13 +15,13 @@ We will define a piecewise quadratic triangulation of the following parameterize
 
 A piecewise linear mesh approximation of the above domain is shown below:
 
-<img src="https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Curved_Domain_Diagram.jpg" width="400" alt="Curved Domain Diagram">
+<img src="https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Curved_Domain_Diagram.jpg" width="450" alt="Curved Domain Diagram">
 
 # Example Finite Element Forms
 
 We will define a continuous piecewise quadratic (Lagrange) finite element space on the piecewise quadratic mesh, a so-called iso-parametric FE space.  In addition, we will define the following bilinear and linear forms on the FE space:
 
-<img src="https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Curved_Domain_Forms.jpg" width="200" alt="Curved Domain FE Forms">
+<img src="https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Curved_Domain_Forms.jpg" width="300" alt="Curved Domain FE Forms">
 
 where the last linear form computes the integral of the Neumann data of `v_h`.
 
@@ -306,7 +306,8 @@ grid;
 ```
 
 Here is a plot of the convergence rate:
-[[https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Curved_Domain_Conv_Rate.jpg|width=10|alt=Curved Domain Conv. Rate]]
+
+<img src="https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Curved_Domain_Conv_Rate.jpg" width="500" alt="Curved Domain Conv. Rate">
 
 # Conclusion
 
