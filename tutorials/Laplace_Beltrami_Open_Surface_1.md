@@ -34,7 +34,7 @@ We will define a continuous piecewise quadratic (Lagrange) finite element space 
 # Finite Element Formulation
 
 We wish to solve the following problem:
-[[https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Laplace_Beltrami_Open_Surface_Discrete_Form.jpg|width=320|alt=FE Formulation]]
+<img src="https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Laplace_Beltrami_Open_Surface_Discrete_Form.jpg" width="500" alt="Discrete Formulation">
 
 ## Finite Element Forms
 
@@ -95,7 +95,7 @@ We will check the accuracy of our finite element method via a convergence check.
 
 We will evaluate the following quantities of interest in order to compute the convergence rate of the method:
 
-<img src="https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Laplace_Beltrami_Open_Surface_Errors.jpg" width="650" alt="Numerical Errors">
+<img src="https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Laplace_Beltrami_Open_Surface_Errors.jpg" width="700" alt="Numerical Errors">
 
 ## Abstract Definition File
 
@@ -201,7 +201,7 @@ for kk = 1:Num_Refine
 
 ## Create The Base (Piecewise Linear) Mesh
 
-Now create a mesh of the unit triangle `[0, 1] x [0, 1]`:
+Now create a mesh of the unit disk and map it with the parameterization:
 ```
 % BEGIN: define saddle surface (piecewise linear mesh)
 Refine_Level = Refine_Vec(kk);
@@ -338,7 +338,7 @@ V_Points = V_Space.Get_DoF_Coord(Mesh,G_Space,Geo_Points);
 ```
 Note: `V_Points` and `Geo_Points` are actually the same because `V_Space` and `G_Space` have the same reference finite element (P2 Lagrange) and the same DoFmap.
 
-With this, we can interpolate given functions:
+With this, we can interpolate given functions in order to compute the Right-Hand-Side `RHS` data:
 ```
 f_h = f_exact(V_Points(:,1),V_Points(:,2));
 g_h = u_exact(V_Points(:,1),V_Points(:,2));
@@ -346,7 +346,7 @@ g_h = u_exact(V_Points(:,1),V_Points(:,2));
 
 ## Solve the Linear System
 
-Next, form the big matrix:
+Next, form the big system and solve:
 ```
 W_Num = W_Space.num_dof;
 ZZ = sparse(W_Num,W_Num);
@@ -365,12 +365,14 @@ lambda_h = Soln(V_Num+1:end,1);
 
 ## Interpolate Normal and Tangent Vectors
 
+```
 % define exact normal and tangent vectors on dGamma
 NV_func = @(u,v) [-u ./ sqrt(u.^2 + v.^2 + 1), v ./ sqrt(u.^2 + v.^2 + 1), 1 ./ sqrt(u.^2 + v.^2 + 1)];
 TV_func = @(u,v) [-v ./ sqrt(u.^2 + v.^2 + 4*u.^2.*v.^2), u ./ sqrt(u.^2 + v.^2 + 4*u.^2.*v.^2), -2*u.*v ./ sqrt(u.^2 + v.^2 + 4*u.^2.*v.^2)];
 % interpolate normal and tangent vectors using the G_Space
 NV_h = NV_func(Geo_Points(:,1),Geo_Points(:,2));
 TV_h = TV_func(Geo_Points(:,1),Geo_Points(:,2));
+```
 
 ## Compute Numerical Errors
 
@@ -453,7 +455,7 @@ view([-35,30]);
 
 Here is a plot of `u_h_P1`:
 
-<img src="https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Laplace_Beltrami_Open_Surface_Soln_u_h.jpg" width="500" alt="Laplace-Beltrami Solution u_h">
+<img src="https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Laplace_Beltrami_Open_Surface_Soln_u_h.jpg" width="600" alt="Laplace-Beltrami Solution u_h">
 
 ## Plot `lambda_h`
 
@@ -473,7 +475,7 @@ Note that `edgemesh` is part of FELICITY.
 
 Here is a plot of `u_h_P1`:
 
-<img src="https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Laplace_Beltrami_Open_Surface_Soln_lambda_h.jpg" width="500" alt="Laplace-Beltrami Bdy Solution lambda_h">
+<img src="https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Laplace_Beltrami_Open_Surface_Soln_lambda_h.jpg" width="600" alt="Laplace-Beltrami Bdy Solution lambda_h">
 
 ## Plot The Error Decay
 
@@ -500,7 +502,7 @@ grid;
 
 Here is a plot of the convergence rate:
 
-<img src="https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Laplace_Beltrami_Open_Surface_Conv_Rate.jpg" width="500" alt="Laplace-Beltrami Conv. Rate">
+<img src="https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Laplace_Beltrami_Open_Surface_Conv_Rate.jpg" width="600" alt="Laplace-Beltrami Conv. Rate">
 
 # Conclusion
 
