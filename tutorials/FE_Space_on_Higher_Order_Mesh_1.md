@@ -19,8 +19,7 @@ A piecewise linear mesh approximation of the above domain is shown below:
 # Example Finite Element Forms
 
 We will define a continuous piecewise quadratic (Lagrange) finite element space on the piecewise quadratic mesh, a so-called iso-parametric FE space.  In addition, we will define the following bilinear and linear forms on the FE space:
-
-[[https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Curved_Domain_Forms.jpg|width=10|alt=Curved Domain FE Forms]]
+[[https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Curved_Domain_Forms.jpg=10x|alt=Curved Domain FE Forms]]
 
 # Abstract Definition File
 
@@ -301,6 +300,9 @@ legend({'$| Q - \int_{\Gamma} \nabla v_h \cdot \mathbf{\nu} |$ (method 1)',...
         '$O(h^2)$ line'},'Interpreter','latex','FontSize',12,'Location','best');
 grid;
 ```
+
+Here is a plot of the convergence rate:
+[[https://github.com/walkersw/felicity-finite-element-toolbox/blob/master/images/Curved_Domain_Conv_Rate.jpg|width=10|alt=Curved Domain Conv. Rate]]
 
 # Conclusion
 
