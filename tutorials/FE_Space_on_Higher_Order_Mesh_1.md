@@ -271,7 +271,7 @@ end
 end
 ```
 
-## Plot It!
+# Plotting
 
 Plot the mesh of `Omega` and highlight boundary `Gamma`:
 ```
