@@ -22,6 +22,8 @@ This page gives a brief how-to on using the FELICITY toolbox. See the FELICITY (
 * [Interpolating Finite Element Data](../wiki/Tutorial_Interpolation_1).
 * [Solving the 3-D Laplace Equation](../wiki/Laplace_On_Cube_3D_1).
 * [Mesh Generation and Solving a PDE](../wiki/Mesh_Generation_With_Solving_PDE_1).
+* [A Finite Element Space on a Higher Order Mesh](../wiki/FE_Space_on_Higher_Order_Mesh_1).
+* Solving Laplace-Beltrami on a Higher Order Mesh
 
 # Miscellaneous Utilities
 
