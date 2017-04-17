@@ -23,7 +23,7 @@ This page gives a brief how-to on using the FELICITY toolbox. See the FELICITY (
 * [Solving the 3-D Laplace Equation](../wiki/Laplace_On_Cube_3D_1).
 * [Mesh Generation and Solving a PDE](../wiki/Mesh_Generation_With_Solving_PDE_1).
 * [A Finite Element Space on a Higher Order Mesh](../wiki/FE_Space_on_Higher_Order_Mesh_1).
-* Solving Laplace-Beltrami on a Higher Order Mesh
+* [Solving Laplace-Beltrami on a Higher Order Mesh](../wiki/Laplace_Beltrami_Open_Surface_1).
 
 # Miscellaneous Utilities
 
