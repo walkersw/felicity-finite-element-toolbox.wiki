@@ -47,27 +47,10 @@ Use_Newton = false; % cannot use Newton Method here...
 TOL = 1E-3;
 MG = Mesher2Dmex(Box_Dim,Num_BCC_Points,Use_Newton,TOL);
 ```
-
-Next, we need to pass a function handle for the level set interpolation to the mesh generator.  For this example, we do
-```matlab
-% setup up handle to interpolation routine
-Interp_Handle = @(pt) LS.Interpolate(pt);
-```
-In general, the user may provide their own interpolation routine that samples the level set function.  The format of the function must be:
-```matlab
-[phi, grad_phi] = Interp_Func(point);
-```
-where
-```matlab
-% phi      = the level set function value
-% grad_phi = the gradient of the level set function
-% point    = array of point coordinate to evaluate at
-```
-
 Generate the mesh:
 ```matlab
-MG = MG.Get_Cut_Info(Interp_Handle);
-[TRI, VTX] = MG.run_mex(Interp_Handle);
+MG = MG.Get_Cut_Info(LS);
+[TRI, VTX] = MG.run_mex(LS);
 ```
 
 ## View It
@@ -114,11 +97,8 @@ MG = Mesher3Dmex(Box_Dim,Num_BCC_Points,Use_Newton,TOL);
 ```
 Generate the mesh:
 ```matlab
-% setup up handle to interpolation routine
-Interp_Handle = @(pt) LS.Interpolate(pt);
-
-MG = MG.Get_Cut_Info(Interp_Handle);
-[TET, VTX] = MG.run_mex(Interp_Handle);
+MG = MG.Get_Cut_Info(LS);
+[TET, VTX] = MG.run_mex(LS);
 ```
 
 Extract the surface mesh of the tetrahedral mesh:

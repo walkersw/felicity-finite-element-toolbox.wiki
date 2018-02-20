@@ -110,12 +110,9 @@ LS.Param.sign  = [1, -1, -1, -1];
 ```
 and create the mesh:
 ```matlab
-% setup up handle to interpolation routine
-Interp_Handle = @(pt) LS.Interpolate(pt);
-
 % mesh it!
-MG = MG.Get_Cut_Info(Interp_Handle);
-[TRI, VTX] = MG.run_mex(Interp_Handle);
+MG = MG.Get_Cut_Info(LS);
+[TRI, VTX] = MG.run_mex(LS);
 ```
 
 For convenience, we shall use a FELICITY mesh class to hold the mesh information:

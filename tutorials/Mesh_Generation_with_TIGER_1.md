@@ -52,26 +52,10 @@ which defines the two radii, the center position of the ellipse, and whether it 
 
 ## Generate Mesh
 
-Next, we need to pass a function handle for the level set interpolation to the mesh generator.  For this example, we do
+Run the mesher with the following commands.
 ```matlab
-% setup up handle to interpolation routine
-Interp_Handle = @(pt) LS.Interpolate(pt);
-```
-In general, the user may provide their own interpolation routine that samples the level set function.  The format of the function must be:
-```matlab
-[phi, grad_phi] = Interp_Func(point);
-```
-where
-```matlab
-% phi      = the level set function value
-% grad_phi = the gradient of the level set function
-% point    = array of point coordinate to evaluate at
-```
-
-Then, run the mesher with the following commands.
-```matlab
-MG = MG.Get_Cut_Info(Interp_Handle);
-[TRI, VTX] = MG.run_mex(Interp_Handle);
+MG = MG.Get_Cut_Info(LS);
+[TRI, VTX] = MG.run_mex(LS);
 ```
 
 This outputs the triangle connectivity data `TRI` (Mx3 matrix, where M is the number of triangles), and the vertex coordinates `VTX` (Nx2 matrix, where N is the number of vertices).
@@ -106,11 +90,8 @@ All of the parameters are vectors of equal length that define three ellipses.  T
 
 Next, generate the mesh exactly how we did before:
 ```matlab
-% setup up handle to interpolation routine
-Interp_Handle = @(pt) LS.Interpolate(pt);
-
-MG = MG.Get_Cut_Info(Interp_Handle);
-[TRI, VTX] = MG.run_mex(Interp_Handle);
+MG = MG.Get_Cut_Info(LS);
+[TRI, VTX] = MG.run_mex(LS);
 ```
 and plot it:
 ```matlab
@@ -175,11 +156,8 @@ The sphere has radius 0.1, and it is centered at (0.5,0.5,0.5).
 
 Generating the mesh is the same as before:
 ```matlab
-% setup up handle to interpolation routine
-Interp_Handle = @(pt) LS.Interpolate(pt);
-
-MG = MG.Get_Cut_Info(Interp_Handle);
-[TET, VTX] = MG.run_mex(Interp_Handle);
+MG = MG.Get_Cut_Info(LS);
+[TET, VTX] = MG.run_mex(LS);
 ```
 
 This outputs the tetrahedron connectivity data `TET` (Mx4 matrix, where M is the number of tetrahedrons), and the vertex coordinates `VTX` (Nx3 matrix, where N is the number of vertices).
@@ -233,11 +211,8 @@ In other words, we defined volumetric data whose zero level set is a sphere, but
 
 Generating the mesh:
 ```matlab
-% setup up handle to interpolation routine
-Interp_Handle = @(pt) LS.Interpolate(pt);
-
-MG = MG.Get_Cut_Info(Interp_Handle);
-[TET, VTX] = MG.run_mex(Interp_Handle);
+MG = MG.Get_Cut_Info(LS);
+[TET, VTX] = MG.run_mex(LS);
 ```
 and plot it:
 ```matlab
