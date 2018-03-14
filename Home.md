@@ -6,11 +6,9 @@ Welcome to the FELICITY wiki!
 FELICITY: Finite ELement Implementation and Computational Interface Tool for You
 --------------------------------------------------------------------------------
 
-See the MATLAB central file exchange to download the toolbox (.zip file): <a href="http://www.mathworks.com/matlabcentral/fileexchange/31141-felicity" target="blank">FELICITY Download</a>
+See the MATLAB central file exchange to download the toolbox (.zip file): <a href="http://www.mathworks.com/matlabcentral/fileexchange/31141-felicity" target="_blank">FELICITY Download</a>
 
-Users may post questions/comments to the <a href="https://groups.google.com/forum/#!forum/felicity-finite-element-toolbox-discuss" target="blank">Discussion Forum</a>.
-
-[Discussion Forum](https://groups.google.com/forum/#!forum/felicity-finite-element-toolbox-discuss" target="_blank)
+Users may post questions/comments to the <a href="https://groups.google.com/forum/#!forum/felicity-finite-element-toolbox-discuss" target="_blank">Discussion Forum</a>.
 
 # Introduction
 
