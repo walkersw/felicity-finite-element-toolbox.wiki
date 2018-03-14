@@ -6,7 +6,7 @@ Introduction
 
 This page gives a brief how-to on using the FELICITY toolbox. Also see the FELICITY (PDF) Manual in the .zip file, which can be downloaded [here](http://www.mathworks.com/matlabcentral/fileexchange/31141-felicity).
 
-NOTE: users should post questions or comments about the toolbox to the <a href="https://groups.google.com/forum/#!forum/felicity-finite-element-toolbox-discuss" target="_blank">Discussion Forum</a>.
+NOTE: users should post questions or comments about the toolbox to the <a href="https://groups.google.com/forum/#!forum/felicity-finite-element-toolbox-discuss" target="blank">Discussion Forum</a>.
 
 # Basic Tutorials
 
