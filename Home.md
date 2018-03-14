@@ -10,7 +10,7 @@ See the MATLAB central file exchange to download the toolbox (.zip file): <a hre
 
 Users may post questions/comments to the <a href="https://groups.google.com/forum/#!forum/felicity-finite-element-toolbox-discuss" target="blank">Discussion Forum</a>.
 
-[Discussion Forum](https://groups.google.com/forum/#!forum/felicity-finite-element-toolbox-discuss){:target="_blank"}
+[Discussion Forum](https://groups.google.com/forum/#!forum/felicity-finite-element-toolbox-discuss" target="_blank)
 
 # Introduction
 
