@@ -35,15 +35,22 @@ Please see the manual (PDF) in the .zip file for more information.
 
 # Citing FELCITY
 
-If you use this toolbox in your work, then you must acknowledge it.  Please cite the <a href="https://www.math.lsu.edu/~walker/pdfs/Walker2017_FELICITY_Paper.pdf" target="_blank">paper on FELICITY</a> (bibtex entry given):
+If you use this toolbox in your work, then you must acknowledge it.  Please cite the <a href="https://www.math.lsu.edu/~walker/pdfs/Walker2018_FELICITY_Matlab_CPP_Toolbox.pdf" target="_blank">paper on FELICITY</a> (bibtex entry given):
 ```
 @Article{Walker_SJSC2018,
   author  = {Shawn W. Walker},
-  title   = {{FELICITY}: A Matlab/C++ Toolbox For Developing Finite Element Methods And Simulation Modeling},
-  journal = {SIAM Journal on Scientific Computing (accepted)},
+  title   = {FELICITY: A Matlab/C++ Toolbox for Developing Finite Element Methods and Simulation Modeling},
+  journal = {SIAM Journal on Scientific Computing},
   year    = {2018},
+  volume  = {40},
+  number  = {2},
+  pages   = {C234-C257},
+  doi     = {10.1137/17M1128745},
+  eprint  = {https://doi.org/10.1137/17M1128745},
+  url     = {https://doi.org/10.1137/17M1128745},
 }
 ```
+Note: there is also a <a href="https://www.math.lsu.edu/~walker/pdfs/Walker2018_FELICITY_Supplementary_Demos.pdf" target="_blank">supplementary demo file</a>.
 
 # Hey, I Just Want The Mesh Generator
 
